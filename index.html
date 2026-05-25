@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adirup Artistic — Creative That Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f7f7;
+    --dark: #1e1e1e;
+    --accent: #f8971d;
+    --muted: #888;
+    --border: rgba(30,30,30,0.08);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Poppins', sans-serif;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── LOADER ── */
+  #loader {
+    position: fixed; inset: 0; background: var(--dark);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999; transition: opacity .6s ease, visibility .6s ease;
+  }
+  #loader.done { opacity: 0; visibility: hidden; }
+  .loader-word {
+    font-family: var(--serif); font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--bg); letter-spacing: .15em; font-weight: 400;
+    opacity: 0; animation: loaderFade 2.4s ease forwards;
+  }
+  .loader-dot { color: var(--accent); }
+  @keyframes loaderFade {
+    0%   { opacity: 0; transform: translateY(12px); }
+    30%  { opacity: 1; transform: translateY(0); }
+    80%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 5vw;
+    background: rgba(247,247,247,0.92); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: transform .4s ease;
+  }
+  .nav-logo {
+    font-family: var(--serif); font-size: 1.15rem; font-weight: 600;
+    letter-spacing: .04em; color: var(--dark); text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-cta {
+    font-size: .75rem; font-weight: 500; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--dark);
+    border: 1px solid var(--dark); padding: .5rem 1.2rem;
+    text-decoration: none; transition: all .25s ease;
+    cursor: pointer; background: transparent;
+  }
+  .nav-cta:hover { background: var(--dark); color: var(--bg); }
+
+  /* ── REVEAL SYSTEM ── */
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-d1 { transition-delay: .1s; }
+  .reveal-d2 { transition-delay: .2s; }
+  .reveal-d3 { transition-delay: .3s; }
+  .reveal-d4 { transition-delay: .4s; }
+
+  /* ── SECTION BASE ── */
+  section { position: relative; overflow: hidden; }
+
+  /* ── S1: HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 5vw;
+    background: var(--dark);
+    overflow: hidden;
+  }
+  .hero-grain {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: .5;
+  }
+  .hero-accent-line {
+    position: absolute; right: 10vw; top: 30%;
+    width: 1px; height: 35vh;
+    background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+    opacity: .4;
+  }
+  .hero-number {
+    font-family: var(--serif); font-size: clamp(8rem, 18vw, 18rem);
+    font-weight: 900; color: rgba(255,255,255,.035);
+    position: absolute; right: -2vw; bottom: -4vh;
+    line-height: 1; user-select: none; pointer-events: none;
+    letter-spacing: -.02em;
+  }
+  .hero-tag {
+    font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 2rem;
+  }
+  .hero-h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 7vw, 7.2rem);
+    font-weight: 700; line-height: 1.06;
+    color: #f7f7f7; max-width: 14ch;
+    letter-spacing: -.02em;
+  }
+  .hero-h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: clamp(.9rem, 1.4vw, 1.1rem);
+    color: rgba(247,247,247,.55); max-width: 46ch;
+    line-height: 1.7; margin-top: 1.6rem; font-weight: 300;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 2rem;
+    margin-top: 3rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: .6rem;
+    background: var(--accent); color: #fff; border: none;
+    padding: .9rem 2.2rem; font-family: var(--sans); font-size: .8rem;
+    font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .btn-primary:hover { opacity: .9; transform: translateY(-1px); }
+  .btn-ghost {
+    font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
+    color: rgba(247,247,247,.5); text-decoration: none;
+    border-bottom: 1px solid rgba(247,247,247,.2);
+    padding-bottom: .1rem; transition: color .2s, border-color .2s;
+  }
+  .btn-ghost:hover { color: var(--bg); border-color: var(--bg); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 5vw;
+    display: flex; align-items: center; gap: .8rem;
+    font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+    color: rgba(247,247,247,.3);
+  }
+  .scroll-bar {
+    width: 40px; height: 1px;
+    background: linear-gradient(to right, var(--accent), transparent);
+  }
+
+  /* ── S2: PROBLEM ── */
+  #problem {
+    padding: clamp(5rem,12vh,9rem) 5vw;
+    background: var(--bg);
+  }
+  .section-tag {
+    font-size: .68rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: .8rem;
+  }
+  .section-tag::before {
+    content: ''; display: block; width: 28px; height: 1px; background: var(--accent);
+  }
+  .section-h2 {
+    font-family: var(--serif); font-size: clamp(2rem, 4.5vw, 4.2rem);
+    font-weight: 600; line-height: 1.12; letter-spacing: -.02em; max-width: 22ch;
+  }
+  .section-h2 em { font-style: italic; color: var(--accent); }
+  .problem-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; margin-top: 4rem; background: var(--border);
+  }
+  .problem-cell {
+    padding: 3rem 2.5rem; background: var(--bg);
+    position: relative; overflow: hidden;
+  }
+  .problem-cell.dark { background: var(--dark); color: var(--bg); }
+  .problem-cell-icon {
+    font-family: var(--serif); font-size: 4rem;
+    color: rgba(30,30,30,.06); position: absolute;
+    top: 1.5rem; right: 1.5rem; line-height: 1; user-select: none;
+  }
+  .problem-cell.dark .problem-cell-icon { color: rgba(255,255,255,.04); }
+  .problem-cell h3 {
+    font-family: var(--serif); font-size: 1.3rem;
+    font-weight: 600; margin-bottom: .8rem; line-height: 1.3;
+  }
+  .problem-cell p {
+    font-size: .88rem; line-height: 1.75; color: var(--muted);
+  }
+  .problem-cell.dark p { color: rgba(247,247,247,.5); }
+  .problem-cell.dark h3 { color: var(--bg); }
+
+  /* ── S3: PERSPECTIVE ── */
+  #perspective {
+    padding: clamp(5rem,12vh,9rem) 5vw;
+    background: var(--dark);
+    color: var(--bg);
+  }
+  .perspective-inner {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 6vw; align-items: center;
+  }
+  .perspective-quote {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3.2vw, 3rem);
+    font-weight: 400; line-height: 1.3;
+    letter-spacing: -.01em;
+  }
+  .perspective-quote span { color: var(--accent); font-style: italic; }
+  .perspective-body p {
+    font-size: .9rem; line-height: 1.85; color: rgba(247,247,247,.55);
+    margin-bottom: 1.4rem;
+  }
+  .perspective-body p:last-child { margin-bottom: 0; }
+  .perspective-body strong { color: var(--bg); font-weight: 500; }
+  .divider-line {
+    width: 1px; height: 120px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    margin: 3rem 0;
+  }
+
+  /* ── S4: WHO WE HELP ── */
+  #who {
+    padding: clamp(5rem,12vh,9rem) 5vw;
+    background: var(--bg);
+  }
+  .industry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px; margin-top: 4rem; background: var(--border);
+  }
+  .industry-card {
+    background: var(--bg); padding: 2.4rem 2rem;
+    display: flex; flex-direction: column; gap: .6rem;
+    transition: background .25s ease;
+    cursor: default;
+  }
+  .industry-card:hover { background: var(--dark); }
+  .industry-card:hover .industry-name { color: var(--bg); }
+  .industry-card:hover .industry-desc { color: rgba(247,247,247,.45); }
+  .industry-number {
+    font-family: var(--serif); font-size: .75rem;
+    color: var(--accent); font-weight: 600;
+  }
+  .industry-name {
+    font-family: var(--serif); font-size: 1.1rem;
+    font-weight: 600; color: var(--dark); transition: color .25s;
+  }
+  .industry-desc {
+    font-size: .78rem; line-height: 1.6; color: var(--muted);
+    transition: color .25s;
+  }
+
+  /* ── S5: SERVICES ── */
+  #services {
+    padding: clamp(5rem,12vh,9rem) 5vw;
+    background: #111;
+    color: var(--bg);
+  }
+  .services-list { margin-top: 3.5rem; }
+  .service-item {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    align-items: center; gap: 1.5rem;
+    padding: 2rem 0; border-top: 1px solid rgba(255,255,255,.07);
+    transition: background .2s;
+  }
+  .service-item:last-child { border-bottom: 1px solid rgba(255,255,255,.07); }
+  .service-num {
+    font-family: var(--serif); font-size: .85rem;
+    color: var(--accent); font-weight: 600;
+  }
+  .service-name {
+    font-family: var(--serif); font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 500;
+  }
+  .service-badge {
+    font-size: .65rem; letter-spacing: .15em; text-transform: uppercase;
+    color: rgba(247,247,247,.3); font-weight: 500;
+  }
+  .service-item:hover .service-name { color: var(--accent); }
+
+  /* ── S6: SYSTEM ── */
+  #system {
+    padding: clamp(5rem,12vh,9rem) 5vw;
+    background: var(--bg);
+  }
+  .system-steps {
+    display: flex; flex-wrap: wrap; gap: 0;
+    margin-top: 4rem; background: var(--border);
+  }
+  .system-step {
+    flex: 1 1 200px; padding: 3rem 2rem;
+    background: var(--bg); position: relative;
+    transition: background .3s ease;
+  }
+  .system-step::after {
+    content: '→';
+    position: absolute; right: -14px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem; color: var(--accent); z-index: 1;
+  }
+  .system-step:last-child::after { display: none; }
+  .system-step:hover { background: var(--dark); }
+  .system-step:hover .step-title { color: var(--bg); }
+  .system-step:hover .step-desc { color: rgba(247,247,247,.45); }
+  .step-n {
+    font-family: var(--serif); font-size: .7rem;
+    color: var(--accent); font-weight: 700; letter-spacing: .1em;
+    margin-bottom: .8rem;
+  }
+  .step-title {
+    font-family: var(--serif); font-size: 1.2rem;
+    font-weight: 600; color: var(--dark); margin-bottom: .6rem;
+    transition: color .3s;
+  }
+  .step-desc {
+    font-size: .8rem; line-height: 1.7; color: var(--muted); transition: color .3s;
+  }
+
+  /* ── S7: TRUST ── */
+  #trust {
+    padding: clamp(4rem,8vh,6rem) 5vw;
+    background: var(--dark);
+    text-align: center;
+  }
+  .trust-label {
+    font-size: .68rem; letter-spacing: .22em; text-transform: uppercase;
+    color: rgba(247,247,247,.3); margin-bottom: 3rem;
+  }
+  .client-logos {
+    display: flex; align-items: center; justify-content: center;
+    flex-wrap: wrap; gap: 3rem 4rem;
+  }
+  .client-logo {
+    font-family: var(--serif); font-size: 1rem; font-weight: 600;
+    color: rgba(247,247,247,.3); letter-spacing: .06em;
+    text-transform: uppercase; transition: color .25s;
+    cursor: default;
+  }
+  .client-logo:hover { color: var(--bg); }
+
+  /* ── S8: NUMBERS ── */
+  #numbers {
+    padding: clamp(5rem,12vh,9rem) 5vw;
+    background: var(--bg);
+  }
+  .numbers-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 2px; margin-top: 4rem; background: var(--border);
+  }
+  .number-cell {
+    background: var(--bg); padding: 4rem 2.5rem;
+    text-align: center;
+  }
+  .number-val {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 900; color: var(--dark); line-height: 1;
+    letter-spacing: -.03em;
+  }
+  .number-val span { color: var(--accent); }
+  .number-label {
+    font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted); margin-top: 1rem; font-weight: 400;
+  }
+
+  /* ── S9-13: CASE STUDIES ── */
+  .case-study {
+    padding: clamp(5rem,12vh,9rem) 5vw;
+  }
+  .case-study:nth-child(odd) { background: var(--bg); }
+  .case-study:nth-child(even) { background: var(--dark); color: var(--bg); }
+  .case-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5vw; align-items: start; margin-top: 4rem;
+  }
+  .case-visual {
+    background: rgba(30,30,30,.05);
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .case-study:nth-child(even) .case-visual {
+    background: rgba(247,247,247,.05);
+  }
+  .case-placeholder {
+    font-family: var(--serif); font-size: .75rem;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); text-align: center; padding: 1rem;
+  }
+  .case-study:nth-child(even) .case-placeholder { color: rgba(247,247,247,.3); }
+  .case-client {
+    font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: .8rem;
+  }
+  .case-h3 {
+    font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.8rem);
+    font-weight: 600; line-height: 1.15; letter-spacing: -.02em;
+    margin-bottom: 1.5rem;
+  }
+  .case-flow {
+    display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2.5rem;
+  }
+  .case-step h4 {
+    font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin-bottom: .4rem;
+  }
+  .case-step p {
+    font-size: .88rem; line-height: 1.7; color: var(--muted);
+  }
+  .case-study:nth-child(even) .case-step p { color: rgba(247,247,247,.5); }
+  .case-metrics {
+    display: flex; gap: 2rem; flex-wrap: wrap; padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .case-study:nth-child(even) .case-metrics { border-color: rgba(255,255,255,.1); }
+  .metric { display: flex; flex-direction: column; gap: .3rem; }
+  .metric-val {
+    font-family: var(--serif); font-size: 1.8rem;
+    font-weight: 700; color: var(--dark); letter-spacing: -.02em;
+  }
+  .case-study:nth-child(even) .metric-val { color: var(--bg); }
+  .metric-val span { color: var(--accent); }
+  .metric-label {
+    font-size: .68rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted); font-weight: 500;
+  }
+  .case-study:nth-child(even) .metric-label { color: rgba(247,247,247,.35); }
+
+  /* ── S14: FOUNDER ── */
+  #founder {
+    padding: clamp(5rem,12vh,9rem) 5vw;
+    background: var(--bg);
+  }
+  .founder-inner {
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 6vw; align-items: center;
+  }
+  .founder-visual {
+    background: var(--dark); aspect-ratio: 3/4;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .founder-visual::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 40%;
+    background: linear-gradient(to top, rgba(30,30,30,.6), transparent);
+  }
+  .founder-img-placeholder {
+    font-family: var(--serif); font-size: .75rem;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: rgba(247,247,247,.25); text-align: center;
+  }
+  .founder-title {
+    font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 1rem;
+  }
+  .founder-name {
+    font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 3rem);
+    font-weight: 600; letter-spacing: -.02em; margin-bottom: .5rem;
+  }
+  .founder-role {
+    font-size: .85rem; color: var(--muted); margin-bottom: 2rem; font-weight: 400;
+  }
+  .founder-body p {
+    font-size: .9rem; line-height: 1.85; color: #555; margin-bottom: 1.2rem;
+  }
+  .founder-body p strong { color: var(--dark); font-weight: 500; }
+  .founder-philosophy {
+    border-left: 2px solid var(--accent);
+    padding-left: 1.5rem; margin-top: 2rem;
+  }
+  .founder-philosophy p {
+    font-family: var(--serif); font-size: 1.05rem;
+    font-style: italic; color: var(--dark) !important;
+    line-height: 1.6; margin-bottom: 0 !important;
+  }
+
+  /* ── S15: OBJECTIONS ── */
+  #objections {
+    padding: clamp(5rem,12vh,9rem) 5vw;
+    background: var(--dark); color: var(--bg);
+  }
+  .objections-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; margin-top: 4rem; background: rgba(255,255,255,.06);
+  }
+  .obj-cell {
+    background: var(--dark); padding: 3rem 2.5rem;
+  }
+  .obj-q {
+    font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+    color: rgba(247,247,247,.3); margin-bottom: 1rem; font-weight: 500;
+  }
+  .obj-a {
+    font-family: var(--serif); font-size: 1.15rem;
+    font-weight: 500; line-height: 1.5; color: var(--bg);
+    margin-bottom: 1rem;
+  }
+  .obj-detail {
+    font-size: .84rem; line-height: 1.75; color: rgba(247,247,247,.45);
+  }
+
+  /* ── S16: WHY US ── */
+  #why-us {
+    padding: clamp(5rem,12vh,9rem) 5vw;
+    background: var(--bg);
+  }
+  .comparison {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; margin-top: 4rem; background: var(--border);
+  }
+  .comp-col { background: var(--bg); padding: 3rem 2.5rem; }
+  .comp-col.us { background: var(--dark); color: var(--bg); }
+  .comp-head {
+    font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+    font-weight: 600; margin-bottom: 2rem;
+  }
+  .comp-col:not(.us) .comp-head { color: var(--muted); }
+  .comp-col.us .comp-head { color: var(--accent); }
+  .comp-item {
+    display: flex; align-items: flex-start; gap: .8rem;
+    margin-bottom: 1.5rem;
+  }
+  .comp-icon { font-size: .9rem; margin-top: .1rem; flex-shrink: 0; }
+  .comp-text { font-size: .88rem; line-height: 1.6; color: var(--muted); }
+  .comp-col.us .comp-text { color: rgba(247,247,247,.65); }
+
+  /* ── S17: VISION ── */
+  #vision {
+    padding: clamp(5rem,12vh,9rem) 5vw;
+    background: var(--bg);
+    text-align: center;
+  }
+  .vision-inner { max-width: 780px; margin: 0 auto; }
+  .vision-h2 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4.5vw, 4rem);
+    font-weight: 600; line-height: 1.15;
+    letter-spacing: -.02em; margin-bottom: 2rem;
+  }
+  .vision-h2 em { font-style: italic; color: var(--accent); }
+  .vision-body {
+    font-size: .95rem; line-height: 1.85; color: #666; max-width: 58ch; margin: 0 auto;
+  }
+  .vision-pillars {
+    display: flex; gap: 2px; margin-top: 4rem; background: var(--border);
+  }
+  .vision-pillar {
+    flex: 1; background: var(--bg); padding: 2.5rem 1.5rem; text-align: left;
+  }
+  .pillar-icon { font-size: 1.4rem; margin-bottom: 1rem; }
+  .pillar-title {
+    font-family: var(--serif); font-size: 1rem; font-weight: 600;
+    color: var(--dark); margin-bottom: .5rem;
+  }
+  .pillar-desc { font-size: .8rem; line-height: 1.65; color: var(--muted); }
+
+  /* ── S18: CTA ── */
+  #cta {
+    min-height: 80vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 6rem 5vw;
+    background: var(--dark); position: relative; overflow: hidden;
+  }
+  .cta-glow {
+    position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(248,151,29,.1) 0%, transparent 70%);
+    border-radius: 50%; pointer-events: none;
+    animation: glowPulse 4s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%,100% { transform: scale(1); opacity: .6; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+  .cta-tag {
+    font-size: .68rem; letter-spacing: .24em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 2rem;
+  }
+  .cta-h2 {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 7vw, 7rem);
+    font-weight: 700; line-height: 1.05;
+    color: var(--bg); letter-spacing: -.03em;
+    max-width: 14ch; margin: 0 auto 2.5rem;
+  }
+  .cta-h2 em { font-style: italic; color: var(--accent); }
+  .cta-sub {
+    font-size: .95rem; color: rgba(247,247,247,.45);
+    max-width: 48ch; margin: 0 auto 3.5rem; line-height: 1.7;
+  }
+  .btn-cta {
+    display: inline-flex; align-items: center; gap: .8rem;
+    background: var(--accent); color: #fff;
+    padding: 1.1rem 2.8rem; font-size: .82rem;
+    font-family: var(--sans); font-weight: 500;
+    letter-spacing: .12em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+    position: relative; z-index: 1;
+  }
+  .btn-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(248,151,29,.35);
+  }
+  .btn-cta-arrow {
+    display: inline-block; transition: transform .25s ease;
+  }
+  .btn-cta:hover .btn-cta-arrow { transform: translateX(3px); }
+  .cta-note {
+    margin-top: 1.8rem; font-size: .75rem;
+    color: rgba(247,247,247,.25); letter-spacing: .06em;
+  }
+  .cta-footer {
+    position: absolute; bottom: 2rem; left: 0; right: 0;
+    text-align: center; font-size: .68rem;
+    color: rgba(247,247,247,.18); letter-spacing: .1em;
+  }
+
+  /* ══════════════════════════════════════
+     PORTFOLIO SECTION
+  ══════════════════════════════════════ */
+  #portfolio {
+    padding: clamp(5rem,12vh,9rem) 0;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .portfolio-header { padding: 0 5vw 0; }
+  .portfolio-tabs {
+    display: flex; align-items: center; gap: 0;
+    margin-top: 2.5rem; border-bottom: 1px solid var(--border);
+    overflow-x: auto; scrollbar-width: none;
+    padding: 0 5vw;
+  }
+  .portfolio-tabs::-webkit-scrollbar { display: none; }
+  .ptab {
+    flex-shrink: 0; padding: .9rem 1.8rem;
+    font-size: .72rem; font-weight: 500; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--muted); cursor: pointer;
+    border: none; background: transparent;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: color .2s, border-color .2s; font-family: var(--sans);
+  }
+  .ptab:hover { color: var(--dark); }
+  .ptab.active { color: var(--dark); border-bottom-color: var(--accent); }
+  .portfolio-panel { display: none; padding-top: 3.5rem; }
+  .portfolio-panel.active { display: block; }
+
+  /* META ADS — drag-scroll strip */
+  .meta-scroll-track {
+    display: flex; gap: 16px; padding: 0 5vw;
+    overflow-x: auto; scrollbar-width: none; cursor: grab;
+  }
+  .meta-scroll-track::-webkit-scrollbar { display: none; }
+  .meta-scroll-track:active { cursor: grabbing; }
+  .meta-card {
+    flex-shrink: 0; position: relative; overflow: hidden;
+    background: #2a2a2a; transition: transform .3s ease;
+  }
+  .meta-card:hover { transform: translateY(-4px); }
+  .meta-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+  .meta-card:hover img { transform: scale(1.04); }
+  .meta-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(30,30,30,.75) 0%, transparent 55%);
+    opacity: 0; transition: opacity .3s; display: flex; align-items: flex-end; padding: 1.2rem;
+  }
+  .meta-card:hover .meta-card-overlay { opacity: 1; }
+  .meta-card-label { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(247,247,247,.75); font-weight: 500; }
+  .meta-card.sz-port { width: 240px; height: 340px; }
+  .meta-card.sz-sq   { width: 280px; height: 280px; }
+  .meta-card.sz-land { width: 380px; height: 240px; }
+  .meta-card.sz-tall { width: 200px; height: 360px; }
+  .meta-ph { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5rem; }
+  .meta-ph-icon { font-size: 1.6rem; opacity: .18; color: #fff; }
+  .meta-ph-txt { font-size:.65rem; letter-spacing:.12em; text-transform:uppercase; color:rgba(247,247,247,.18); text-align:center; line-height:1.6; padding:0 1rem; }
+
+  /* SOCIAL MEDIA */
+  .social-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; padding:0 5vw; }
+  .social-cell { position:relative; overflow:hidden; aspect-ratio:1; background:#1a1a1a; cursor:pointer; }
+  .social-cell.featured { grid-column:span 2; aspect-ratio:2/1; }
+  .social-cell img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s; }
+  .social-cell:hover img { transform:scale(1.06); }
+  .social-cell-info {
+    position:absolute; inset:0;
+    background:linear-gradient(135deg,rgba(248,151,29,.85) 0%,rgba(30,30,30,.9) 100%);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:.4rem; opacity:0; transition:opacity .3s; padding:1rem;
+  }
+  .social-cell:hover .social-cell-info { opacity:1; }
+  .social-cell-name { font-family:var(--serif); font-size:.95rem; font-weight:600; color:#fff; text-align:center; }
+  .social-cell-type { font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.7); }
+  .social-ph { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5rem; }
+  .social-ph-icon { font-size:1.4rem; opacity:.18; color:#fff; }
+  .social-ph-txt { font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(247,247,247,.18); text-align:center; line-height:1.6; padding:0 .8rem; }
+
+  /* BRAND IDENTITY */
+  .brand-grid { display:grid; grid-template-columns:1fr 1fr; gap:3px; padding:0 5vw; }
+  .brand-card { position:relative; overflow:hidden; aspect-ratio:16/9; background:#2a2a2a; cursor:pointer; }
+  .brand-card.tall { aspect-ratio:3/4; }
+  .brand-card img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s; }
+  .brand-card:hover img { transform:scale(1.04); }
+  .brand-info {
+    position:absolute; bottom:0; left:0; right:0; padding:1.5rem 1.5rem 1.2rem;
+    background:linear-gradient(to top,rgba(30,30,30,.9) 0%,transparent 100%);
+    transform:translateY(8px); opacity:0; transition:transform .3s,opacity .3s;
+  }
+  .brand-card:hover .brand-info { transform:translateY(0); opacity:1; }
+  .brand-info-name { font-family:var(--serif); font-size:1.05rem; font-weight:600; color:#fff; margin-bottom:.2rem; }
+  .brand-info-type { font-size:.65rem; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.55); }
+  .brand-ph { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6rem; }
+  .brand-ph-icon { font-size:2rem; opacity:.1; color:#fff; }
+  .brand-ph-txt { font-size:.65rem; letter-spacing:.12em; text-transform:uppercase; color:rgba(247,247,247,.18); text-align:center; line-height:1.6; padding:0 1rem; }
+
+  /* PRINT */
+  .print-row { display:flex; gap:16px; padding:0 5vw; overflow-x:auto; scrollbar-width:none; cursor:grab; }
+  .print-row::-webkit-scrollbar { display:none; }
+  .print-row:active { cursor:grabbing; }
+  .print-item {
+    flex-shrink:0; position:relative; overflow:hidden;
+    background:#e8e8e8; cursor:pointer;
+    transition:transform .3s,box-shadow .3s;
+    box-shadow: 0 4px 16px rgba(30,30,30,.1);
+  }
+  .print-item:hover { transform:translateY(-6px) rotate(-0.4deg); box-shadow:0 24px 48px rgba(30,30,30,.18); }
+  .print-item img { width:100%; height:100%; object-fit:cover; display:block; }
+  .print-item.sz-a4   { width:260px; height:368px; }
+  .print-item.sz-sq   { width:300px; height:300px; }
+  .print-item.sz-wide { width:440px; height:240px; }
+  .print-item.sz-sm   { width:200px; height:280px; }
+  .print-ph { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5rem; }
+  .print-ph-icon { font-size:2rem; opacity:.25; color:#999; }
+  .print-ph-txt { font-size:.65rem; letter-spacing:.12em; text-transform:uppercase; color:#bbb; text-align:center; line-height:1.6; padding:0 1rem; }
+  .print-label { position:absolute; top:.8rem; left:.8rem; font-size:.6rem; letter-spacing:.14em; text-transform:uppercase; background:var(--accent); color:#fff; padding:.25rem .6rem; font-weight:500; }
+
+  /* ══════════════════════════════════════
+     MOTION / VIDEO SLIDER
+  ══════════════════════════════════════ */
+  #motion { padding: clamp(5rem,10vh,8rem) 0; background: var(--dark); overflow: hidden; }
+  .motion-header { padding: 0 5vw 3.5rem; }
+  .motion-header .section-h2 { color: var(--bg); }
+  .yt-track-wrap { position: relative; }
+  .yt-track { display:flex; gap:20px; padding:0 5vw; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x mandatory; }
+  .yt-track::-webkit-scrollbar { display:none; }
+  .yt-card { flex-shrink:0; width:clamp(280px,36vw,480px); scroll-snap-align:start; cursor:pointer; }
+  .yt-thumb { position:relative; aspect-ratio:16/9; background:#111; overflow:hidden; }
+  .yt-thumb img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s; }
+  .yt-card:hover .yt-thumb img { transform:scale(1.05); }
+  .yt-play { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+  .yt-play-btn {
+    width:52px; height:52px; border-radius:50%;
+    background:rgba(248,151,29,.9);
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .25s,background .25s;
+    box-shadow:0 8px 24px rgba(248,151,29,.4);
+  }
+  .yt-card:hover .yt-play-btn { transform:scale(1.12); }
+  .yt-ph { width:100%; height:100%; background:#1a1a1a; display:flex; align-items:center; justify-content:center; }
+  .yt-ph-txt { font-size:.65rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(247,247,247,.18); text-align:center; line-height:1.8; padding:0 1rem; }
+  .yt-meta { padding:1rem 0 .4rem; }
+  .yt-title { font-family:var(--serif); font-size:.95rem; font-weight:500; color:var(--bg); line-height:1.4; margin-bottom:.35rem; }
+  .yt-sub { font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(247,247,247,.3); }
+  .yt-nav { display:flex; gap:.8rem; padding:2.5rem 5vw 0; }
+  .yt-arrow { width:44px; height:44px; border:1px solid rgba(247,247,247,.15); background:transparent; color:var(--bg); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1rem; transition:background .2s,border-color .2s; }
+  .yt-arrow:hover { background:var(--accent); border-color:var(--accent); }
+  #yt-lightbox { position:fixed; inset:0; background:rgba(0,0,0,.93); z-index:9000; display:none; align-items:center; justify-content:center; padding:2rem; }
+  #yt-lightbox.open { display:flex; }
+  .yt-lb-inner { position:relative; width:100%; max-width:900px; }
+  .yt-lb-close { position:absolute; top:-2.5rem; right:0; background:transparent; border:none; color:rgba(247,247,247,.6); font-size:1.4rem; cursor:pointer; transition:color .2s; font-family:var(--sans); }
+  .yt-lb-close:hover { color:var(--bg); }
+  .yt-lb-iframe { aspect-ratio:16/9; width:100%; border:none; background:#000; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .social-grid { grid-template-columns: repeat(2,1fr); }
+    .social-cell.featured { grid-column: span 2; aspect-ratio: 16/9; }
+    .brand-grid { grid-template-columns: 1fr; }
+    .problem-grid { grid-template-columns: 1fr; }
+    .perspective-inner { grid-template-columns: 1fr; }
+    .case-grid { grid-template-columns: 1fr; }
+    .founder-inner { grid-template-columns: 1fr; }
+    .comparison { grid-template-columns: 1fr; }
+    .numbers-grid { grid-template-columns: 1fr; }
+    .objections-grid { grid-template-columns: 1fr; }
+    .vision-pillars { flex-direction: column; }
+    .system-steps { flex-direction: column; }
+    .system-step::after { display: none; }
+  }
+  @media (max-width: 600px) {
+    nav { padding: 1.1rem 4vw; }
+    .hero-h1 { font-size: clamp(2.4rem, 10vw, 4rem); }
+    .service-item { grid-template-columns: 2rem 1fr; }
+    .service-badge { display: none; }
+    .numbers-grid { grid-template-columns: 1fr 1fr; }
+    .client-logos { gap: 2rem 2.5rem; }
+  }
+
+  /* ── PROGRESS BAR ── */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: var(--accent); z-index: 9998;
+    width: 0; transition: width .1s linear;
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-word">Adirup Artistic<span class="loader-dot">.</span></div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Adirup <span>Artistic</span></a>
+  <a class="nav-cta" href="#cta">Book a Call</a>
+</nav>
+
+<!-- ═══════════════════════════ S1: HERO ═══════════════════════════ -->
+<section id="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-accent-line"></div>
+  <div class="hero-number">AA</div>
+
+  <div class="hero-tag reveal">Adirup Artistic · Strategic Creative Systems</div>
+  <h1 class="hero-h1 reveal reveal-d1">
+    Creative that does more than <em>look good.</em>
+  </h1>
+  <p class="hero-sub reveal reveal-d2">
+    Building brands, creating impact, and turning ideas into<br>experiences people remember.
+  </p>
+  <div class="hero-actions reveal reveal-d3">
+    <a href="#cta" class="btn-primary">
+      Book Strategy Call <span>→</span>
+    </a>
+    <a href="#problem" class="btn-ghost">See the work</a>
+  </div>
+
+  <div class="hero-scroll">
+    <span class="scroll-bar"></span>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- ═══════════════════════════ S2: THE OPPORTUNITY ═══════════════════════════ -->
+<section id="problem">
+  <div class="section-tag reveal">The Opportunity</div>
+  <h2 class="section-h2 reveal reveal-d1">
+    Attention is everywhere.<br><em>Connection</em> creates growth.
+  </h2>
+
+  <div class="problem-grid">
+    <div class="problem-cell reveal">
+      <div class="problem-cell-icon">◎</div>
+      <h3>Endless Reach, Rare Connection</h3>
+      <p>Today, brands have endless opportunities to reach people. Every platform, every format, every moment — the audience is there. The question is what you do with that access.</p>
+    </div>
+    <div class="problem-cell dark reveal reveal-d1">
+      <div class="problem-cell-icon">◈</div>
+      <h3>Meaningful Experiences</h3>
+      <p>The strongest brands are built by creating meaningful experiences — not just content. Consistent communication and memorable visual identities turn audiences into advocates.</p>
+    </div>
+    <div class="problem-cell dark reveal reveal-d2">
+      <div class="problem-cell-icon">◇</div>
+      <h3>Consistency Wins</h3>
+      <p>Brands that show up consistently — with the same voice, the same quality, the same visual language — build trust faster and retain it longer than those chasing trends.</p>
+    </div>
+    <div class="problem-cell reveal reveal-d3">
+      <div class="problem-cell-icon">→</div>
+      <h3>What Makes the Difference</h3>
+      <p>A creative partner who understands both your audience and your business goals — and builds systems that turn both into long-term, measurable growth.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ S3: PERSPECTIVE ═══════════════════════════ -->
+<section id="perspective">
+  <div class="perspective-inner">
+    <div>
+      <div class="section-tag reveal" style="color:rgba(247,247,247,.3);">
+        <span style="background:var(--accent);width:28px;height:1px;display:block;"></span>
+        Our Perspective
+      </div>
+      <div class="perspective-quote reveal reveal-d1">
+        "Creativity works best when it has <span>direction.</span>"
+      </div>
+      <div class="divider-line reveal reveal-d2"></div>
+      <div class="reveal reveal-d3" style="font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,247,247,.3);">
+        — Our Perspective
+      </div>
+    </div>
+    <div class="perspective-body reveal reveal-d1">
+      <p>Great creative brings together <strong>design, audience understanding, and business goals.</strong> These aren't separate disciplines — they're the same conversation, happening at the same time.</p>
+      <p>When these elements align, something shifts. Brands become more memorable. Campaigns become more effective. Experiences stop being content and start being connection.</p>
+      <p>That alignment doesn't happen by accident. It requires a team that thinks about all three simultaneously — from the first brief to the final execution.</p>
+      <p><strong>That's what we're built to do.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ S4: WHO WE HELP ═══════════════════════════ -->
+<section id="who">
+  <div class="section-tag reveal">Industries We Serve</div>
+  <h2 class="section-h2 reveal reveal-d1">Built for brands <em>ready to grow.</em></h2>
+
+  <div class="industry-grid">
+    <div class="industry-card reveal">
+      <div class="industry-number">01</div>
+      <div class="industry-name">D2C Brands</div>
+      <div class="industry-desc">Performance creatives, brand systems, and social presence that converts browsers into buyers.</div>
+    </div>
+    <div class="industry-card reveal reveal-d1">
+      <div class="industry-number">02</div>
+      <div class="industry-name">Real Estate</div>
+      <div class="industry-desc">Premium brand positioning and lead generation systems for developers and agencies.</div>
+    </div>
+    <div class="industry-card reveal reveal-d2">
+      <div class="industry-number">03</div>
+      <div class="industry-name">Fashion</div>
+      <div class="industry-desc">Editorial brand identity and campaign systems that communicate luxury and desirability.</div>
+    </div>
+    <div class="industry-card reveal reveal-d1">
+      <div class="industry-number">04</div>
+      <div class="industry-name">Beauty</div>
+      <div class="industry-desc">Visual storytelling that drives product discovery, retention, and advocacy at scale.</div>
+    </div>
+    <div class="industry-card reveal reveal-d2">
+      <div class="industry-number">05</div>
+      <div class="industry-name">Education</div>
+      <div class="industry-desc">Brand credibility and lead systems for institutes building long-term market authority.</div>
+    </div>
+    <div class="industry-card reveal reveal-d3">
+      <div class="industry-number">06</div>
+      <div class="industry-name">Finance</div>
+      <div class="industry-desc">Trust-driven visual systems and compliant creatives for fintech and advisory brands.</div>
+    </div>
+    <div class="industry-card reveal reveal-d1">
+      <div class="industry-number">07</div>
+      <div class="industry-name">Hospitality</div>
+      <div class="industry-desc">Aspirational branding and content systems for hotels, restaurants, and lifestyle brands.</div>
+    </div>
+  </div>
+  <p class="reveal" style="font-size:.78rem;color:var(--muted);margin-top:2rem;letter-spacing:.06em;">Supporting businesses with ambitious growth goals and long-term vision.</p>
+</section>
+<section id="services">
+  <div class="section-tag reveal" style="color:rgba(247,247,247,.35);">
+    <span style="background:var(--accent);width:28px;height:1px;display:block;"></span>
+    What We Do
+  </div>
+  <h2 class="section-h2 reveal reveal-d1" style="color:var(--bg);">
+    Creative systems designed <em>around your brand.</em>
+  </h2>
+
+  <div class="services-list">
+    <div class="service-item reveal">
+      <div class="service-num">01</div>
+      <div class="service-name">Branding &amp; Identity</div>
+      <div class="service-badge">Core Service</div>
+    </div>
+    <div class="service-item reveal reveal-d1">
+      <div class="service-num">02</div>
+      <div class="service-name">Social Media Creative</div>
+      <div class="service-badge">Retainer</div>
+    </div>
+    <div class="service-item reveal reveal-d2">
+      <div class="service-num">03</div>
+      <div class="service-name">Meta Ad Creatives</div>
+      <div class="service-badge">Performance</div>
+    </div>
+    <div class="service-item reveal reveal-d1">
+      <div class="service-num">04</div>
+      <div class="service-name">Performance Marketing Creative</div>
+      <div class="service-badge">Performance</div>
+    </div>
+    <div class="service-item reveal reveal-d2">
+      <div class="service-num">05</div>
+      <div class="service-name">Packaging Design</div>
+      <div class="service-badge">Project</div>
+    </div>
+    <div class="service-item reveal reveal-d3">
+      <div class="service-num">06</div>
+      <div class="service-name">Video Editing</div>
+      <div class="service-badge">Retainer</div>
+    </div>
+    <div class="service-item reveal reveal-d1">
+      <div class="service-num">07</div>
+      <div class="service-name">Motion Graphics</div>
+      <div class="service-badge">Retainer</div>
+    </div>
+    <div class="service-item reveal reveal-d2">
+      <div class="service-num">08</div>
+      <div class="service-name">AI Creative &amp; Videos</div>
+      <div class="service-badge">Emerging</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ S6: SYSTEM ═══════════════════════════ -->
+<section id="system">
+  <div class="section-tag reveal">How We Work</div>
+  <h2 class="section-h2 reveal reveal-d1">A process <em>built around growth.</em></h2>
+
+  <div class="system-steps">
+    <div class="system-step reveal">
+      <div class="step-n">01</div>
+      <div class="step-title">Audit</div>
+      <div class="step-desc">Understanding opportunities and insights across your brand, market, and audience.</div>
+    </div>
+    <div class="system-step reveal reveal-d1">
+      <div class="step-n">02</div>
+      <div class="step-title">Strategy</div>
+      <div class="step-desc">Defining direction and objectives — a clear creative roadmap aligned to your business goals.</div>
+    </div>
+    <div class="system-step reveal reveal-d2">
+      <div class="step-n">03</div>
+      <div class="step-title">Creative System</div>
+      <div class="step-desc">Building a structured creative approach that is repeatable, scalable, and consistent.</div>
+    </div>
+    <div class="system-step reveal reveal-d3">
+      <div class="step-n">04</div>
+      <div class="step-title">Testing</div>
+      <div class="step-desc">Learning through real interactions — structured experiments that eliminate guesswork.</div>
+    </div>
+    <div class="system-step reveal reveal-d4">
+      <div class="step-n">05</div>
+      <div class="step-title">Optimization</div>
+      <div class="step-desc">Refining for stronger outcomes — doubling down on what works, retiring what doesn't.</div>
+    </div>
+    <div class="system-step reveal reveal-d1">
+      <div class="step-n">06</div>
+      <div class="step-title">Scale</div>
+      <div class="step-desc">Growing consistently over time with a proven creative system behind every decision.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ S7: TRUST ═══════════════════════════ -->
+<section id="trust">
+  <div class="trust-label reveal">Brands we've had the opportunity to work with.</div>
+  <div class="client-logos">
+    <div class="client-logo reveal">Dabur</div>
+    <div class="client-logo reveal reveal-d1">Bharadwaj Science Academy</div>
+    <div class="client-logo reveal reveal-d2">Nobel Estate</div>
+    <div class="client-logo reveal reveal-d3">Finesta Corporation</div>
+    <div class="client-logo reveal reveal-d4">Green Volt</div>
+  </div>
+  <p class="reveal" style="font-size:.72rem;color:rgba(247,247,247,.25);letter-spacing:.1em;margin-top:3rem;">Partnerships across industries and growth stages.</p>
+</section>
+
+<!-- ═══════════════════════════ S8: NUMBERS ═══════════════════════════ -->
+<section id="numbers">
+  <div class="section-tag reveal">By The Numbers</div>
+  <h2 class="section-h2 reveal reveal-d1">Numbers that represent <em>progress.</em></h2>
+
+  <div class="numbers-grid" style="grid-template-columns:repeat(4,1fr);">
+    <div class="number-cell reveal">
+      <div class="number-val" data-target="15000" data-suffix="+">15k<span>+</span></div>
+      <div class="number-label">Followers Grown</div>
+    </div>
+    <div class="number-cell reveal reveal-d1">
+      <div class="number-val" data-target="25000" data-suffix="+">25k<span>+</span></div>
+      <div class="number-label">Leads Generated</div>
+    </div>
+    <div class="number-cell reveal reveal-d2">
+      <div class="number-val" data-target="75000" data-suffix="+">75k<span>+</span></div>
+      <div class="number-label">Traffic Growth</div>
+    </div>
+    <div class="number-cell reveal reveal-d3">
+      <div class="number-val" data-target="1000000" data-suffix="+">1M<span>+</span></div>
+      <div class="number-label">Campaign Reach</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ S9: CASE STUDY — DABUR ═══════════════════════════ -->
+<section class="case-study">
+  <div class="section-tag reveal">Case Study 01</div>
+  <div class="case-grid">
+    <div class="case-visual reveal">
+      <div class="case-placeholder">[ Dabur Campaign Visuals ]<br><br>Replace with actual creative assets</div>
+    </div>
+    <div>
+      <div class="case-client reveal">Dabur</div>
+      <h3 class="case-h3 reveal reveal-d1">Scaling reach through strategic creative execution.</h3>
+      <div class="case-flow reveal reveal-d2">
+        <div class="case-step">
+          <h4>Challenge</h4>
+          <p>Increase visibility and create stronger audience engagement for a specific product line — moving beyond awareness into measurable downstream impact.</p>
+        </div>
+        <div class="case-step">
+          <h4>Approach</h4>
+          <p>Developed performance-focused creative concepts supported by audience insights — multi-format ad creatives built to serve different stages of the funnel.</p>
+        </div>
+        <div class="case-step">
+          <h4>Results</h4>
+          <p>Over one million people reached, tens of thousands of qualified leads generated, and 375 direct sales attributed to the campaign creative.</p>
+        </div>
+      </div>
+      <div class="case-metrics reveal reveal-d3">
+        <div class="metric">
+          <div class="metric-val">1<span>M+</span></div>
+          <div class="metric-label">Reach</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">27k<span>+</span></div>
+          <div class="metric-label">Leads</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">375</div>
+          <div class="metric-label">Sales</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ S10: CASE STUDY — BHARADWAJ ═══════════════════════════ -->
+<section class="case-study">
+  <div class="section-tag reveal">Case Study 02</div>
+  <div class="case-grid" style="direction: rtl;">
+    <div class="case-visual reveal" style="direction:ltr;">
+      <div class="case-placeholder" style="color:rgba(247,247,247,.25);">[ Bharadwaj Before / After ]<br><br>Replace with brand transformation visuals</div>
+    </div>
+    <div style="direction:ltr;">
+      <div class="case-client reveal">Bharadwaj Science Academy</div>
+      <h3 class="case-h3 reveal reveal-d1">Transforming perception through branding.</h3>
+      <div class="case-flow reveal reveal-d2">
+        <div class="case-step">
+          <h4>Challenge</h4>
+          <p>Create a stronger and more memorable brand presence for a credible institution that had outgrown its existing visual identity.</p>
+        </div>
+        <div class="case-step">
+          <h4>Approach</h4>
+          <p>Refined identity systems and digital communication — a complete brand repositioning that reflected the institution's actual academic standard.</p>
+        </div>
+        <div class="case-step">
+          <h4>Result</h4>
+          <p>A transformed before-to-after brand story: from invisible to unmistakable, with a social system consistently generating qualified student leads.</p>
+        </div>
+      </div>
+      <div class="case-metrics reveal reveal-d3">
+        <div class="metric">
+          <div class="metric-val" style="color:var(--bg);">Brand</div>
+          <div class="metric-label">Redesign</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" style="color:var(--bg);">Social</div>
+          <div class="metric-label">System Built</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" style="color:var(--bg);">Leads</div>
+          <div class="metric-label">Generated</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ S11: CASE STUDY — NOBEL ═══════════════════════════ -->
+<section class="case-study">
+  <div class="section-tag reveal">Case Study 03</div>
+  <div class="case-grid">
+    <div class="case-visual reveal">
+      <div class="case-placeholder">[ Nobel Estate Brand Assets ]<br><br>Replace with branding deliverables</div>
+    </div>
+    <div>
+      <div class="case-client reveal">Nobel Estate</div>
+      <h3 class="case-h3 reveal reveal-d1">Building a visual identity with purpose.</h3>
+      <div class="case-flow reveal reveal-d2">
+        <div class="case-step">
+          <h4>Approach</h4>
+          <p>Created a premium branding experience aligned with Nobel Estate's business positioning — a full identity system from brand values through to property collateral and digital presence.</p>
+        </div>
+        <div class="case-step">
+          <h4>Result</h4>
+          <p>A brand that positions Nobel Estate firmly in the premium segment — enabling stronger margins and attracting qualified buyers from the moment of launch.</p>
+        </div>
+      </div>
+      <div class="case-metrics reveal reveal-d3">
+        <div class="metric">
+          <div class="metric-val">Full</div>
+          <div class="metric-label">Identity System</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">Premium</div>
+          <div class="metric-label">Positioning</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ S12: CASE STUDY — FINESTA ═══════════════════════════ -->
+<section class="case-study">
+  <div class="section-tag reveal">Case Study 04</div>
+  <div class="case-grid" style="direction:rtl;">
+    <div class="case-visual reveal" style="direction:ltr;">
+      <div class="case-placeholder" style="color:rgba(247,247,247,.25);">[ Finesta Brand System ]<br><br>Replace with brand guideline visuals</div>
+    </div>
+    <div style="direction:ltr;">
+      <div class="case-client reveal">Finesta Corporation</div>
+      <h3 class="case-h3 reveal reveal-d1">Designing a stronger brand experience.</h3>
+      <div class="case-flow reveal reveal-d2">
+        <div class="case-step">
+          <h4>Approach</h4>
+          <p>Built branding systems focused on clarity and consistency — a visual identity that communicates credibility, stability, and sophistication without feeling cold or corporate.</p>
+        </div>
+        <div class="case-step">
+          <h4>Result</h4>
+          <p>Finesta launched with a brand that earned immediate trust from their target market, enabling faster client acquisition and a stronger position against established competitors.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ S14: FOUNDER ═══════════════════════════ -->
+<section id="founder">
+  <div class="founder-inner">
+    <div class="founder-visual reveal">
+      <div class="founder-img-placeholder">[ Founder Photo ]<br><br>High quality portrait recommended</div>
+    </div>
+    <div>
+      <div class="founder-title reveal">The Adirup Vision</div>
+      <h3 class="founder-name reveal reveal-d1">Creative thinking<br>with purpose.</h3>
+      <p class="founder-role reveal reveal-d2">Founder &amp; CEO, Adirup Artistic</p>
+      <div class="founder-body reveal reveal-d3">
+        <p>Adirup Artistic was built around the idea that <strong>thoughtful design can become a growth engine for brands.</strong> Not a cost centre. Not a decoration. A genuine driver of business outcomes.</p>
+        <p>We focus on creating meaningful experiences and systems that help businesses become memorable and scalable — brands that people remember long after the first interaction.</p>
+        <p>That belief shapes every decision we make: who we work with, how we structure our process, and what success means at the end of an engagement.</p>
+      </div>
+      <div class="founder-philosophy reveal reveal-d4">
+        <p>"Great brands are not created in a single campaign. They are built through consistency, evolution, and meaningful experiences over time."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ S15: OUR APPROACH ═══════════════════════════ -->
+<section id="objections">
+  <div class="section-tag reveal" style="color:rgba(247,247,247,.3);">
+    <span style="background:var(--accent);width:28px;height:1px;display:block;"></span>
+    Our Approach
+  </div>
+  <h2 class="section-h2 reveal reveal-d1" style="color:var(--bg);">Built around <em>collaboration</em> and outcomes.</h2>
+
+  <div class="objections-grid">
+    <div class="obj-cell reveal">
+      <div class="obj-q">01</div>
+      <div class="obj-a">Focused teams create agility and clarity.</div>
+      <div class="obj-detail">Smaller, senior teams make faster decisions with fewer misalignments. You work with the people doing the work — not layers of management between the brief and the output.</div>
+    </div>
+    <div class="obj-cell reveal reveal-d1">
+      <div class="obj-q">02</div>
+      <div class="obj-a">Strong partnerships create long-term value.</div>
+      <div class="obj-detail">We invest in understanding your brand deeply. The longer we work together, the more that institutional knowledge compounds — resulting in creative that gets sharper, not stale.</div>
+    </div>
+    <div class="obj-cell reveal reveal-d2">
+      <div class="obj-q">03</div>
+      <div class="obj-a">Continuous learning improves results.</div>
+      <div class="obj-detail">Every campaign teaches us something. We build that learning back into the system — so each month of work is informed by everything that came before it.</div>
+    </div>
+    <div class="obj-cell reveal reveal-d3">
+      <div class="obj-q">04</div>
+      <div class="obj-a">Every project receives dedicated attention.</div>
+      <div class="obj-detail">We don't spread thin across dozens of clients. Every brand we work with receives the focus it deserves — strategy, creative, and accountability in equal measure.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ S16: WHY ADIRUP ARTISTIC ═══════════════════════════ -->
+<section id="why-us">
+  <div class="section-tag reveal">Why Adirup Artistic</div>
+  <h2 class="section-h2 reveal reveal-d1">Designed for <em>impact.</em></h2>
+
+  <div class="comparison">
+    <div class="comp-col reveal" style="background:var(--dark);color:var(--bg);">
+      <div class="comp-head" style="color:var(--accent);">What We Stand For</div>
+      <div class="comp-item">
+        <div class="comp-icon" style="color:var(--accent);">◈</div>
+        <div class="comp-text" style="color:rgba(247,247,247,.65);">Purpose-led creativity — every decision tied to an outcome</div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-icon" style="color:var(--accent);">◈</div>
+        <div class="comp-text" style="color:rgba(247,247,247,.65);">Audience-first thinking built into every brief</div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-icon" style="color:var(--accent);">◈</div>
+        <div class="comp-text" style="color:rgba(247,247,247,.65);">Performance-oriented execution across all formats</div>
+      </div>
+    </div>
+    <div class="comp-col reveal reveal-d1">
+      <div class="comp-head" style="color:var(--muted);">How We Work</div>
+      <div class="comp-item">
+        <div class="comp-icon" style="color:var(--accent);">◈</div>
+        <div class="comp-text">Long-term partnership mindset — we stay until results are consistent</div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-icon" style="color:var(--accent);">◈</div>
+        <div class="comp-text">Refined design systems built for scale and consistency</div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-icon" style="color:var(--accent);">◈</div>
+        <div class="comp-text">Continuous optimization — learning built into every engagement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PORTFOLIO ═══════════════════════════ -->
+<section id="portfolio">
+  <div class="portfolio-header">
+    <div class="section-tag reveal">Selected Work</div>
+    <h2 class="section-h2 reveal reveal-d1">A range that speaks for <em>itself.</em></h2>
+  </div>
+
+  <!-- TAB NAV -->
+  <div class="portfolio-tabs reveal reveal-d2">
+    <button class="ptab active" data-panel="meta">Meta Ads</button>
+    <button class="ptab" data-panel="social">Social Media</button>
+    <button class="ptab" data-panel="brand">Brand Identity</button>
+    <button class="ptab" data-panel="print">Print</button>
+  </div>
+
+  <!-- ── META ADS ── -->
+  <div class="portfolio-panel active" id="panel-meta">
+    <div class="meta-scroll-track" id="metaTrack">
+      <!-- CARD 1 -->
+      <div class="meta-card sz-port">
+        <!-- REPLACE: <img src="your-meta-ad-1.jpg" alt="Meta Ad 1"> -->
+        <div class="meta-ph">
+          <div class="meta-ph-icon">◻</div>
+          <div class="meta-ph-txt">Meta Ad<br>9:16 Portrait<br>Replace with image</div>
+        </div>
+        <div class="meta-card-overlay"><span class="meta-card-label">Story Ad · D2C</span></div>
+      </div>
+      <!-- CARD 2 -->
+      <div class="meta-card sz-sq">
+        <div class="meta-ph">
+          <div class="meta-ph-icon">◻</div>
+          <div class="meta-ph-txt">Meta Ad<br>1:1 Square<br>Replace with image</div>
+        </div>
+        <div class="meta-card-overlay"><span class="meta-card-label">Feed Ad · Real Estate</span></div>
+      </div>
+      <!-- CARD 3 -->
+      <div class="meta-card sz-land">
+        <div class="meta-ph">
+          <div class="meta-ph-icon">◻</div>
+          <div class="meta-ph-txt">Meta Ad<br>1.91:1 Landscape<br>Replace with image</div>
+        </div>
+        <div class="meta-card-overlay"><span class="meta-card-label">Link Ad · Education</span></div>
+      </div>
+      <!-- CARD 4 -->
+      <div class="meta-card sz-tall">
+        <div class="meta-ph">
+          <div class="meta-ph-icon">◻</div>
+          <div class="meta-ph-txt">Meta Ad<br>4:5 Portrait<br>Replace with image</div>
+        </div>
+        <div class="meta-card-overlay"><span class="meta-card-label">Reel Ad · Fashion</span></div>
+      </div>
+      <!-- CARD 5 -->
+      <div class="meta-card sz-sq">
+        <div class="meta-ph">
+          <div class="meta-ph-icon">◻</div>
+          <div class="meta-ph-txt">Meta Ad<br>1:1 Square<br>Replace with image</div>
+        </div>
+        <div class="meta-card-overlay"><span class="meta-card-label">Carousel · Beauty</span></div>
+      </div>
+      <!-- CARD 6 -->
+      <div class="meta-card sz-port">
+        <div class="meta-ph">
+          <div class="meta-ph-icon">◻</div>
+          <div class="meta-ph-txt">Meta Ad<br>9:16 Story<br>Replace with image</div>
+        </div>
+        <div class="meta-card-overlay"><span class="meta-card-label">Story Ad · Finance</span></div>
+      </div>
+      <!-- CARD 7 -->
+      <div class="meta-card sz-land">
+        <div class="meta-ph">
+          <div class="meta-ph-icon">◻</div>
+          <div class="meta-ph-txt">Meta Ad<br>Landscape<br>Replace with image</div>
+        </div>
+        <div class="meta-card-overlay"><span class="meta-card-label">Feed Ad · Hospitality</span></div>
+      </div>
+    </div>
+    <p style="font-size:.7rem;color:var(--muted);padding:1.2rem 5vw 0;letter-spacing:.08em;">← Drag to explore</p>
+  </div>
+
+  <!-- ── SOCIAL MEDIA ── -->
+  <div class="portfolio-panel" id="panel-social">
+    <div class="social-grid">
+      <!-- Featured -->
+      <div class="social-cell featured">
+        <!-- REPLACE: <img src="your-social-featured.jpg" alt="Social Campaign"> -->
+        <div class="social-ph">
+          <div class="social-ph-icon">◻</div>
+          <div class="social-ph-txt">Featured Campaign<br>Wide format · Replace with image</div>
+        </div>
+        <div class="social-cell-info">
+          <div class="social-cell-name">Campaign Name</div>
+          <div class="social-cell-type">Social Campaign</div>
+        </div>
+      </div>
+      <!-- Regular cells -->
+      <div class="social-cell">
+        <div class="social-ph"><div class="social-ph-icon">◻</div><div class="social-ph-txt">Post<br>Replace image</div></div>
+        <div class="social-cell-info"><div class="social-cell-name">Post Title</div><div class="social-cell-type">Instagram Feed</div></div>
+      </div>
+      <div class="social-cell">
+        <div class="social-ph"><div class="social-ph-icon">◻</div><div class="social-ph-txt">Post<br>Replace image</div></div>
+        <div class="social-cell-info"><div class="social-cell-name">Post Title</div><div class="social-cell-type">Instagram Feed</div></div>
+      </div>
+      <div class="social-cell">
+        <div class="social-ph"><div class="social-ph-icon">◻</div><div class="social-ph-txt">Post<br>Replace image</div></div>
+        <div class="social-cell-info"><div class="social-cell-name">Post Title</div><div class="social-cell-type">Story</div></div>
+      </div>
+      <div class="social-cell">
+        <div class="social-ph"><div class="social-ph-icon">◻</div><div class="social-ph-txt">Post<br>Replace image</div></div>
+        <div class="social-cell-info"><div class="social-cell-name">Post Title</div><div class="social-cell-type">Carousel</div></div>
+      </div>
+      <div class="social-cell">
+        <div class="social-ph"><div class="social-ph-icon">◻</div><div class="social-ph-txt">Post<br>Replace image</div></div>
+        <div class="social-cell-info"><div class="social-cell-name">Post Title</div><div class="social-cell-type">Reel Cover</div></div>
+      </div>
+      <div class="social-cell">
+        <div class="social-ph"><div class="social-ph-icon">◻</div><div class="social-ph-txt">Post<br>Replace image</div></div>
+        <div class="social-cell-info"><div class="social-cell-name">Post Title</div><div class="social-cell-type">Instagram Feed</div></div>
+      </div>
+      <div class="social-cell">
+        <div class="social-ph"><div class="social-ph-icon">◻</div><div class="social-ph-txt">Post<br>Replace image</div></div>
+        <div class="social-cell-info"><div class="social-cell-name">Post Title</div><div class="social-cell-type">Story</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── BRAND IDENTITY ── -->
+  <div class="portfolio-panel" id="panel-brand">
+    <div class="brand-grid">
+      <div class="brand-card">
+        <!-- REPLACE: <img src="nobel-brand.jpg" alt="Nobel Estate"> -->
+        <div class="brand-ph"><div class="brand-ph-icon">◻</div><div class="brand-ph-txt">Brand Identity<br>Replace with image</div></div>
+        <div class="brand-info"><div class="brand-info-name">Nobel Estate</div><div class="brand-info-type">Full Brand Identity</div></div>
+      </div>
+      <div class="brand-card tall">
+        <div class="brand-ph"><div class="brand-ph-icon">◻</div><div class="brand-ph-txt">Brand Identity<br>Replace with image</div></div>
+        <div class="brand-info"><div class="brand-info-name">Finesta Corporation</div><div class="brand-info-type">Brand System</div></div>
+      </div>
+      <div class="brand-card tall">
+        <div class="brand-ph"><div class="brand-ph-icon">◻</div><div class="brand-ph-txt">Brand Identity<br>Replace with image</div></div>
+        <div class="brand-info"><div class="brand-info-name">Bharadwaj Academy</div><div class="brand-info-type">Brand Redesign</div></div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-ph"><div class="brand-ph-icon">◻</div><div class="brand-ph-txt">Brand Identity<br>Replace with image</div></div>
+        <div class="brand-info"><div class="brand-info-name">Green Volt</div><div class="brand-info-type">Visual Identity</div></div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-ph"><div class="brand-ph-icon">◻</div><div class="brand-ph-txt">Brand Identity<br>Replace with image</div></div>
+        <div class="brand-info"><div class="brand-info-name">Brand Project</div><div class="brand-info-type">Logo & Guidelines</div></div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-ph"><div class="brand-ph-icon">◻</div><div class="brand-ph-txt">Brand Identity<br>Replace with image</div></div>
+        <div class="brand-info"><div class="brand-info-name">Brand Project</div><div class="brand-info-type">Full Identity</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PRINT ── -->
+  <div class="portfolio-panel" id="panel-print">
+    <div class="print-row" id="printTrack">
+      <div class="print-item sz-a4">
+        <!-- REPLACE: <img src="print-brochure.jpg" alt="Brochure"> -->
+        <div class="print-ph"><div class="print-ph-icon">◻</div><div class="print-ph-txt">Brochure<br>Replace with image</div></div>
+        <span class="print-label">Brochure</span>
+      </div>
+      <div class="print-item sz-wide">
+        <div class="print-ph"><div class="print-ph-icon">◻</div><div class="print-ph-txt">Hoarding / Banner<br>Replace with image</div></div>
+        <span class="print-label">Outdoor</span>
+      </div>
+      <div class="print-item sz-sq">
+        <div class="print-ph"><div class="print-ph-icon">◻</div><div class="print-ph-txt">Packaging<br>Replace with image</div></div>
+        <span class="print-label">Packaging</span>
+      </div>
+      <div class="print-item sz-sm">
+        <div class="print-ph"><div class="print-ph-icon">◻</div><div class="print-ph-txt">Business Card<br>Replace with image</div></div>
+        <span class="print-label">Stationery</span>
+      </div>
+      <div class="print-item sz-a4">
+        <div class="print-ph"><div class="print-ph-icon">◻</div><div class="print-ph-txt">Flyer / Leaflet<br>Replace with image</div></div>
+        <span class="print-label">Flyer</span>
+      </div>
+      <div class="print-item sz-sq">
+        <div class="print-ph"><div class="print-ph-icon">◻</div><div class="print-ph-txt">Poster<br>Replace with image</div></div>
+        <span class="print-label">Poster</span>
+      </div>
+      <div class="print-item sz-wide">
+        <div class="print-ph"><div class="print-ph-icon">◻</div><div class="print-ph-txt">Menu / Catalogue<br>Replace with image</div></div>
+        <span class="print-label">Catalogue</span>
+      </div>
+    </div>
+    <p style="font-size:.7rem;color:var(--muted);padding:1.2rem 5vw 0;letter-spacing:.08em;">← Drag to explore</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ MOTION / VIDEO ═══════════════════════════ -->
+<section id="motion">
+  <div class="motion-header">
+    <div class="section-tag reveal" style="color:rgba(247,247,247,.3);">
+      <span style="background:var(--accent);width:28px;height:1px;display:block;"></span>
+      Motion Design
+    </div>
+    <h2 class="section-h2 reveal reveal-d1" style="color:var(--bg);">Where design <em>comes alive.</em></h2>
+    <p class="reveal reveal-d2" style="font-size:.88rem;color:rgba(247,247,247,.4);margin-top:1rem;max-width:52ch;line-height:1.7;">Motion graphics, reels, brand films, and animated content — built for scroll-stopping performance.</p>
+  </div>
+
+  <div class="yt-track-wrap">
+    <div class="yt-track" id="ytTrack">
+
+      <!-- VIDEO CARD 1 — replace VIDEO_ID with your YouTube video ID -->
+      <div class="yt-card" data-yt="VIDEO_ID_1">
+        <div class="yt-thumb">
+          <!-- REPLACE with YouTube thumbnail: <img src="https://img.youtube.com/vi/VIDEO_ID_1/maxresdefault.jpg" alt="Motion Short 1"> -->
+          <div class="yt-ph"><div class="yt-ph-txt">Motion Short 01<br>Replace VIDEO_ID_1<br>with your YouTube ID</div></div>
+          <div class="yt-play">
+            <div class="yt-play-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="yt-meta">
+          <div class="yt-title">Motion Short — Title Here</div>
+          <div class="yt-sub">Motion Graphics · 2024</div>
+        </div>
+      </div>
+
+      <!-- VIDEO CARD 2 -->
+      <div class="yt-card" data-yt="VIDEO_ID_2">
+        <div class="yt-thumb">
+          <div class="yt-ph"><div class="yt-ph-txt">Motion Short 02<br>Replace VIDEO_ID_2<br>with your YouTube ID</div></div>
+          <div class="yt-play">
+            <div class="yt-play-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="yt-meta">
+          <div class="yt-title">Brand Film — Title Here</div>
+          <div class="yt-sub">Brand Film · 2024</div>
+        </div>
+      </div>
+
+      <!-- VIDEO CARD 3 -->
+      <div class="yt-card" data-yt="VIDEO_ID_3">
+        <div class="yt-thumb">
+          <div class="yt-ph"><div class="yt-ph-txt">Motion Short 03<br>Replace VIDEO_ID_3<br>with your YouTube ID</div></div>
+          <div class="yt-play">
+            <div class="yt-play-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="yt-meta">
+          <div class="yt-title">Reel — Title Here</div>
+          <div class="yt-sub">Social Reel · 2024</div>
+        </div>
+      </div>
+
+      <!-- VIDEO CARD 4 -->
+      <div class="yt-card" data-yt="VIDEO_ID_4">
+        <div class="yt-thumb">
+          <div class="yt-ph"><div class="yt-ph-txt">Motion Short 04<br>Replace VIDEO_ID_4<br>with your YouTube ID</div></div>
+          <div class="yt-play">
+            <div class="yt-play-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="yt-meta">
+          <div class="yt-title">AI Creative — Title Here</div>
+          <div class="yt-sub">AI Video · 2024</div>
+        </div>
+      </div>
+
+      <!-- VIDEO CARD 5 -->
+      <div class="yt-card" data-yt="VIDEO_ID_5">
+        <div class="yt-thumb">
+          <div class="yt-ph"><div class="yt-ph-txt">Motion Short 05<br>Replace VIDEO_ID_5<br>with your YouTube ID</div></div>
+          <div class="yt-play">
+            <div class="yt-play-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="yt-meta">
+          <div class="yt-title">Motion Short — Title Here</div>
+          <div class="yt-sub">Motion Graphics · 2024</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="yt-nav reveal">
+    <button class="yt-arrow" id="ytPrev">&#8592;</button>
+    <button class="yt-arrow" id="ytNext">&#8594;</button>
+  </div>
+</section>
+
+<!-- YouTube Lightbox -->
+<div id="yt-lightbox">
+  <div class="yt-lb-inner">
+    <button class="yt-lb-close" id="ytLbClose">✕ Close</button>
+    <iframe class="yt-lb-iframe" id="ytLbFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ S17: VISION ═══════════════════════════ -->
+<section id="vision">
+  <div class="vision-inner">
+    <div class="section-tag reveal" style="justify-content:center;">Looking Ahead</div>
+    <h2 class="vision-h2 reveal reveal-d1">
+      Building long-term<br><em>creative partnerships.</em>
+    </h2>
+    <p class="vision-body reveal reveal-d2">
+      Great brands are not created in a single campaign. They are built through consistency, evolution, and meaningful experiences over time.
+    </p>
+  </div>
+
+  <div class="vision-pillars reveal reveal-d2">
+    <div class="vision-pillar">
+      <div class="pillar-icon">◈</div>
+      <div class="pillar-title">Creative Consistency</div>
+      <div class="pillar-desc">A creative system that produces at the same quality level every month — not dependent on inspiration, but on process.</div>
+    </div>
+    <div class="vision-pillar">
+      <div class="pillar-icon">◎</div>
+      <div class="pillar-title">Brand Equity Growth</div>
+      <div class="pillar-desc">Every creative decision compounds. Month 6 looks different to Month 1 — because the brand has been building in the market.</div>
+    </div>
+    <div class="vision-pillar">
+      <div class="pillar-icon">◇</div>
+      <div class="pillar-title">Adaptive Strategy</div>
+      <div class="pillar-desc">Markets shift. Audiences evolve. We review, adapt, and evolve the strategy so your creative stays ahead.</div>
+    </div>
+    <div class="vision-pillar">
+      <div class="pillar-icon">○</div>
+      <div class="pillar-title">Deep Brand Knowledge</div>
+      <div class="pillar-desc">Over time, we become an extension of your team — with institutional knowledge that a new agency can never replicate quickly.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ S18: CTA ═══════════════════════════ -->
+<section id="cta">
+  <div class="cta-glow"></div>
+  <div class="cta-tag reveal">Ready to Start?</div>
+  <h2 class="cta-h2 reveal reveal-d1">
+    Let's build something people <em>remember.</em>
+  </h2>
+  <p class="cta-sub reveal reveal-d2">
+    Thoughtful creative. Meaningful impact. Long-term growth.
+  </p>
+  <a href="mailto:hello@adirupartistic.com" class="btn-cta reveal reveal-d3">
+    Book Strategy Call <span class="btn-cta-arrow">→</span>
+  </a>
+  <p class="cta-note reveal reveal-d4">Nashik · Maharashtra · India &nbsp;·&nbsp; hello@adirupartistic.com</p>
+
+  <div class="cta-footer">© 2024 Adirup Artistic. All rights reserved.</div>
+</section>
+
+<script>
+  // ── LOADER ──
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('done');
+    }, 2600);
+  });
+
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── PROGRESS BAR ──
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrollTop = doc.scrollTop || document.body.scrollTop;
+    const scrollH = doc.scrollHeight - doc.clientHeight;
+    const pct = (scrollTop / scrollH) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  });
+
+  // ── NAV HIDE ON SCROLL DOWN ──
+  let lastY = 0;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    const nav = document.querySelector('nav');
+    nav.style.transform = (y > lastY && y > 80) ? 'translateY(-100%)' : 'translateY(0)';
+    lastY = y;
+  });
+
+  // ── COUNTER ANIMATION ──
+  function animateCounter(el, target, suffix, duration = 1600) {
+    let start = null;
+    const step = (ts) => {
+      if (!start) start = ts;
+      const progress = Math.min((ts - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = Math.floor(eased * target);
+      el.innerHTML = (val >= 1000000 ? (val/1000000).toFixed(0) + 'M' : val >= 1000 ? (val/1000).toFixed(0) + 'k' : val) + `<span>${suffix}</span>`;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const numberCells = document.querySelectorAll('.number-cell');
+  const numObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const val = e.target.querySelector('.number-val');
+        const label = e.target.querySelector('.number-label').textContent.trim();
+        if (label.includes('Follower')) animateCounter(val, 15000, '+');
+        else if (label.includes('Lead')) animateCounter(val, 25000, '+');
+        else if (label.includes('Traffic')) animateCounter(val, 75000, '+');
+        else if (label.includes('Reach')) animateCounter(val, 1000000, '+');
+        numObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  numberCells.forEach(c => numObserver.observe(c));
+  // ── PORTFOLIO TABS ──
+  document.querySelectorAll('.ptab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.portfolio-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+    });
+  });
+
+  // ── DRAG SCROLL (meta + print tracks) ──
+  function makeDraggable(el) {
+    let isDown = false, startX, scrollLeft;
+    el.addEventListener('mousedown', e => { isDown = true; el.classList.add('dragging'); startX = e.pageX - el.offsetLeft; scrollLeft = el.scrollLeft; });
+    el.addEventListener('mouseleave', () => { isDown = false; });
+    el.addEventListener('mouseup', () => { isDown = false; });
+    el.addEventListener('mousemove', e => { if (!isDown) return; e.preventDefault(); const x = e.pageX - el.offsetLeft; el.scrollLeft = scrollLeft - (x - startX) * 1.4; });
+  }
+  const metaTrack = document.getElementById('metaTrack');
+  const printTrack = document.getElementById('printTrack');
+  if (metaTrack) makeDraggable(metaTrack);
+  if (printTrack) makeDraggable(printTrack);
+
+  // ── YOUTUBE SLIDER ──
+  const ytTrack = document.getElementById('ytTrack');
+  document.getElementById('ytNext').addEventListener('click', () => {
+    ytTrack.scrollBy({ left: ytTrack.clientWidth * 0.7, behavior: 'smooth' });
+  });
+  document.getElementById('ytPrev').addEventListener('click', () => {
+    ytTrack.scrollBy({ left: -ytTrack.clientWidth * 0.7, behavior: 'smooth' });
+  });
+
+  // ── YOUTUBE LIGHTBOX ──
+  const lightbox = document.getElementById('yt-lightbox');
+  const lbFrame  = document.getElementById('ytLbFrame');
+  document.querySelectorAll('.yt-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const vid = card.dataset.yt;
+      if (!vid || vid.startsWith('VIDEO_ID')) return;
+      lbFrame.src = `https://www.youtube.com/embed/${vid}?autoplay=1&rel=0`;
+      lightbox.classList.add('open');
+    });
+  });
+  document.getElementById('ytLbClose').addEventListener('click', () => {
+    lightbox.classList.remove('open'); lbFrame.src = '';
+  });
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) { lightbox.classList.remove('open'); lbFrame.src = ''; }
+  });
+
+</script></body></html>
